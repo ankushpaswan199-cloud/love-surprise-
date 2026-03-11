@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<body style="text-align:center;background:black;color:white;overflow:hidden">
+
+<h1>Will you be mine? ❤️</h1>
+
+<button onclick="yes()">YES 💗</button>
+<button onclick="no()">NO</button>
+
+<div id="heli" style="position:absolute;top:60px;left:-200px;font-size:22px">
+🚁 Apka to Papuu ban gya 😂
+</div>
+
+<script>
+
+// helicopter move
+var h=0;
+setInterval(function(){
+h+=3;
+heli.style.left=h+"px";
+},50);
+
+// heart rain
+setInterval(function(){
+var heart=document.createElement("div");
+heart.innerHTML="❤️";
+heart.style.position="absolute";
+heart.style.left=Math.random()*window.innerWidth+"px";
+heart.style.top="0px";
+heart.style.fontSize="20px";
+document.body.appendChild(heart);
+
+var fall=setInterval(function(){
+heart.style.top=(heart.offsetTop+5)+"px";
+if(heart.offsetTop>window.innerHeight){
+heart.remove();
+clearInterval(fall);
+}
+},30);
+
+},300);
+
+function yes(){
+alert("I knew it 😍💗");
+}
+
+function no(){
+alert("🥴 Nhi hoga... haan kro!");
+}
+
+</script>
+
+</body>
+</html>
